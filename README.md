@@ -1,5 +1,7 @@
 # 🏝️ 屿航 · 探索每一座数字岛屿
 
+[![MITNC Pulse](https://mitncpulse.dev/badges/1244790247.svg)](https://mitncpulse.dev/#repo/YuQueMAX/Yuhang)
+
 屿航是一个**本地优先、零构建**的网址导航站。它把常用网站整理成带标签的「数字岛屿」，支持搜索、收藏、个人链接、工作区、待办与屿咪互动页面。
 
 > 默认不要求后端服务：下载后可直接双击 `web/index.html` 使用。
@@ -38,6 +40,8 @@
 ```bash
 npx serve web
 # 或
+
+[![MITNC Pulse](https://mitncpulse.dev/badges/1244790247.svg)](https://mitncpulse.dev/#repo/YuQueMAX/Yuhang)
 python -m http.server 8080 -d web
 ```
 
