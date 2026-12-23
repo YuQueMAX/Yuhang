@@ -1,64 +1,64 @@
-# 🏝️ 屿航 · 探索每一座数字岛屿
+# 🏝️ Yuhang · Explore Every Digital Island
+
+[English](README.md) | [简体中文](README.zh-CN.md)
 
 [![MITNC Pulse](https://mitncpulse.dev/badges/1244790247.svg)](https://mitncpulse.dev/#repo/YuQueMAX/Yuhang)
 
-屿航是一个**本地优先、零构建**的网址导航站。它把常用网站整理成带标签的「数字岛屿」，支持搜索、收藏、个人链接、工作区、待办与屿咪互动页面。
+Yuhang is a **local-first, zero-build** bookmark navigation hub that organizes your favorite websites into tagged "digital islands," with search, favorites, personal links, workspaces, a to-do app, and interactive character pages.
 
-> 默认不要求后端服务：下载后可直接双击 `web/index.html` 使用。
+> No backend required by default: simply open `web/index.html` in your browser to start.
 
-## 功能
+## Features
 
-- 多标签网站导航、模糊搜索与网址直达
-- 收藏、最近访问、工作区和个人链接（浏览器本地保存）
-- 9 套主题 × 7 种强调色，四个页面同步主题
-- 屿事待办：优先级、标签、筛选、日历/看板/时间轴等视图
-- 屿咪角色页与成长互动
-- 整屏起始页、快捷链接、壁纸和多搜索引擎
-- 纯前端工具箱、站内热搜、PWA 离线外壳
-- 浏览器扩展 MVP：将当前页面生成「保存到屿航」链接
+- Multi-tag site directory, fuzzy search, and direct URL navigation
+- Favorites, recent visits, workspaces, and personal links (stored locally in the browser)
+- 9 themes × 7 accent colors, synchronized across all pages
+- **Yushi To-Do**: priorities, tags, filters, calendar / board / timeline views
+- **Yumi** character showcase and interactive growth page
+- Full-screen start page, quick links, wallpapers, and multi-engine search
+- Pure frontend toolbox, in-site trending searches, and PWA offline shell
+- Manifest V3 browser extension MVP to save the current page to Yuhang
 
-## 页面入口
+## Entry Pages
 
-| 页面 | 路径 | 用途 |
+| Page | Path | Purpose |
 | --- | --- | --- |
-| 屿航主站 | `web/index.html` | 网站导航、搜索和收藏 |
-| 屿事 | `web/todo.html` | 本地待办清单 |
-| 屿咪 | `web/ip.html` | 角色图鉴和互动 |
-| 世界观 | `web/story.html` | 屿咪故事 |
-| 后台管理 | `web/admin.html` | 本地编辑与导出站点目录 |
+| Main Hub | `web/index.html` | Navigation, search, and favorites |
+| Yushi To-Do | `web/todo.html` | Local task manager |
+| Yumi | `web/ip.html` | Character gallery and interaction |
+| Lore | `web/story.html` | Worldbuilding story |
+| Admin | `web/admin.html` | Local site directory editor and exporter |
 
-## 快速开始
+## Quick Start
 
-### 直接使用
+### Direct Use
 
-用 Chrome 或 Edge 直接打开 `web/index.html`。
+Open `web/index.html` directly in Chrome or Edge.
 
-### 本地预览
+### Local Preview
 
-如果要测试 PWA、Service Worker 或后台写入能力，可以在项目根目录运行：
+To test PWA, Service Worker, or local admin features, serve `web/` from the repo root:
 
 ```bash
 npx serve web
-# 或
-
-[![MITNC Pulse](https://mitncpulse.dev/badges/1244790247.svg)](https://mitncpulse.dev/#repo/YuQueMAX/Yuhang)
+# or
 python -m http.server 8080 -d web
 ```
 
-然后访问本地地址。
+Then open the local URL in your browser.
 
-## 数据管理
+## Data Management
 
-- `data/sites.tsv`：原始站点目录数据。
-- `web/data/sites.js`：主站直接加载的数据文件。
-- `web/js/sites-lib.js`：TSV 解析、去重、分类、校验和序列化逻辑。
-- 在后台管理页编辑后可导出 `sites.js`；也可编辑 TSV 后运行构建脚本。
+- `data/sites.tsv`: raw site directory data.
+- `web/data/sites.js`: compiled directory loaded by the web app.
+- `web/js/sites-lib.js`: TSV parsing, deduplication, categorization, validation, and serialization.
+- Export `sites.js` from the admin page, or edit the TSV and rebuild:
 
 ```bash
 node scripts/build.mjs
 ```
 
-## 测试
+## Tests
 
 ```bash
 node scripts/smoke-app.mjs
@@ -68,38 +68,38 @@ node scripts/test-roundtrip.mjs
 node scripts/test-upgrades.mjs
 ```
 
-## 项目结构
+## Project Structure
 
 ```text
-web/                  静态站点（部署此目录）
-  index.html          主站
-  todo.html           屿事待办
-  ip.html             屿咪角色页
-  story.html          世界观故事
-  css/                页面与主题样式
-  js/                 原生 JavaScript 模块
-  data/sites.js       已构建的网站目录
-scripts/              构建、校验与回归测试脚本
-data/sites.tsv        原始站点数据
-extension/            Manifest V3 浏览器扩展 MVP
-docs/                 模块使用和数据 schema 文档
+web/                  Static site (deploy this directory)
+  index.html          Main navigation hub
+  todo.html           Yushi to-do app
+  ip.html             Yumi character page
+  story.html          Worldbuilding story
+  css/                Page and theme stylesheets
+  js/                 Vanilla JavaScript modules
+  data/sites.js       Built site directory
+scripts/              Build, validation, and regression test scripts
+data/sites.tsv        Raw site catalog data
+extension/            Manifest V3 browser extension MVP
+docs/                 Module docs and data schemas
 ```
 
-## 部署
+## Deployment
 
-这是静态项目。将 `web/` 目录内容发布到 GitHub Pages、Netlify、Vercel、对象存储静态网站或任意静态托管即可。部署细节参见 `DEPLOY.md`。
+This is a static project. Deploy the `web/` directory to GitHub Pages, Netlify, Vercel, object storage, or any static host. See `DEPLOY.md` for details.
 
-## 隐私与公开信息
+## Privacy & Security
 
-- 项目不包含服务端密钥、个人邮箱、私有 API 配置或用户数据。
-- 收藏、待办、浏览记录、个人链接等默认保存在用户自己的浏览器 `localStorage` 中。
-- `web/js/integrations.js` 的网络检查默认关闭；只有调用方显式启用并传入公开 URL 时才会请求。
-- 本仓库不追踪 `.env`、私钥或本地构建产物；如需接入自己的后端，请使用本地环境变量或托管平台的机密配置，不要提交到仓库。
+- No server secrets, personal emails, private API configs, or user data are committed.
+- Favorites, to-dos, history, and personal links are stored locally in your browser's `localStorage`.
+- Network checks in `web/js/integrations.js` are disabled by default and only run when explicitly enabled with a public URL.
+- `.env`, private keys, and local build artifacts are ignored; use local env vars or host secrets if you connect your own backend.
 
-## 社区
+## Community
 
-官方 QQ 群：**1001012133**
+Official QQ Group: **1001012133**
 
-## 许可证
+## License
 
-本项目中的站点目录仅供学习、整理与个人导航使用。访问第三方网站时请遵守其服务条款、许可协议与适用法律。
+This project is for **non-commercial use only**. Commercial use is strictly prohibited. The site directory is provided for learning, organization, and personal navigation—please respect the terms of service, licenses, and applicable laws of third-party websites.
